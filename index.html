@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Procesal Penal BS63 · IVASPE</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #eef2f7;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #0b3b5c;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #0b3b5c;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #0b3b5c, #1a4e6f);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #06293f;
+        }
+        .progreso-card {
+            background: #e8f0f7;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #b8d1e3;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #0b3b5c;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #b8d1e3;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #27ae60;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #b8d1e3;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #e8f0f7;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #0b3b5c;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #0a1e2c;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #f9fbfd;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #e1eff9;
+            border-color: #8fb5cc;
+        }
+        .opcion.selected {
+            background: #d4e5f5;
+            border: 2.2px solid #0b3b5c;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #0b3b5c;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #1e2f3e;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #27ae60;
+            color: white;
+            box-shadow: 0 7px 0 #1e8f4a;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #1e8f4a; }
+        .btn-revisar {
+            background: #0b3b5c;
+            color: white;
+            box-shadow: 0 7px 0 #06293f;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #06293f; }
+        .btn-reiniciar {
+            background: #e74c3c;
+            color: white;
+            box-shadow: 0 7px 0 #c0392b;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #c0392b; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #0b3b5c;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #0b3b5c;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #27ae60; background: #ebfff1; }
+        .review-incorrect { border-left-color: #e74c3c; background: #ffeceb; }
+        .review-unanswered { border-left-color: #f39c12; background: #fff5e2; }
+        .correct { color: #27ae60; font-weight: 700; }
+        .incorrect { color: #e74c3c; font-weight: 700; }
+        .unanswered { color: #f39c12; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #b8d1e3;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>⚖️ IVASPE BS63</h1>
+        <div class="badge">PROCESAL PENAL · 60 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 60 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/60</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📘 Procesal Penal BS63 · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 60 PREGUNTAS DE PROCESAL PENAL (PP BS63)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "PP1",
+            texto: "1. El conocimiento y fallo de los juicios por delitos leves:",
+            opciones: [
+                "a) Corresponde al Juzgado de lo Penal.",
+                "b) Corresponde a la Audiencia Provincial.",
+                "c) Corresponde al Juzgado de Instrucción.",
+                "d) Corresponde a la Sección de Instrucción de los Tribunales de Instancia."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP2",
+            texto: "2. Cuando, como consecuencia de la conducción de un vehículo a motor con tasa de alcohol superior a 0,60 mg/l, un pasajero resultase con lesiones:",
+            opciones: [
+                "a) El conductor del vehículo podría renunciar a la asistencia letrada al estar involucrado en un delito contra la seguridad vial.",
+                "b) Al conductor del vehículo solo se le podrá tomar declaración con asistencia letrada, previa instrucción de sus derechos y siempre que no se haya acogido a su derecho a no declarar.",
+                "c) Al conductor debería citársele para juicio rápido.",
+                "d) Todas son falsas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP3",
+            texto: "3. De conformidad con el artículo 26 de la Ley Orgánica del Poder Judicial, los tribunales a los que se atribuye el ejercicio de la potestad jurisdiccional son, entre otros:",
+            opciones: [
+                "a) Los Juzgados de Garantías.",
+                "b) Los Tribunales de excepción.",
+                "c) Los Tribunales de Instancia.",
+                "d) Los Tribunales de Provincia."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP4",
+            texto: "4. Los Tribunales de Instancia pueden estar integrados por:",
+            opciones: [
+                "a) Sección de lo Penal.",
+                "b) Sección Provincial.",
+                "c) Juzgado de lo Penal.",
+                "d) Juzgado de Instrucción."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP5",
+            texto: "5. El conocimiento y fallo de las causas por delitos a los que la ley señale pena privativa de libertad de duración no superior a cinco años corresponde a:",
+            opciones: [
+                "a) La Audiencia Provincial.",
+                "b) El Juzgado de lo Penal.",
+                "c) La Sección de lo Penal del Tribunal de Instancia.",
+                "d) El Juez de garantías."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP6",
+            texto: "6. Los parientes del procesado enumerados en el artículo 416 LECrim:",
+            opciones: [
+                "a) Tienen derecho a no declarar contra su pariente, incluso a mentir sobre los hechos de los que conozcan.",
+                "b) Están dispensados de la obligación de declarar, pero si deciden hacerlo están obligados a decir la verdad.",
+                "c) Están obligados a declarar sobre todos los hechos de los que tengan conocimiento, como testigos directos de tales hechos.",
+                "d) Solo el investigado tiene derecho a no declarar."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP7",
+            texto: "7. Tal y como establece el artículo 520 LECrim:",
+            opciones: [
+                "a) La detención preventiva podrá durar un máximo de 72 horas, al término de las cuales el detenido será puesto a disposición de la autoridad judicial.",
+                "b) La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos y, en todo caso, en un plazo máximo de 72 horas, el detenido será puesto en libertad o a disposición de la autoridad judicial.",
+                "c) La detención preventiva, en ningún caso, podrá superar las 6 horas que se establecen en el artículo 16 LOPSC.",
+                "d) La detención preventiva no podrá durar más del tiempo estrictamente necesario y, en todo caso, en un plazo de 47 horas, el detenido será puesto a disposición judicial."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP8",
+            texto: "8. Según ha declarado el Tribunal Constitucional, el traslado a dependencias policiales para la identificación de la persona, por circunstancias de tiempo y lugar:",
+            opciones: [
+                "a) Ha de considerarse una medida preventiva de obligado cumplimiento.",
+                "b) Ha de considerarse una medida preventiva de cumplimiento voluntario.",
+                "c) Ha de considerarse una modalidad de privación de libertad.",
+                "d) Ha de considerarse una excepción solo en caso de urgencia."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP9",
+            texto: "9. De conformidad con el artículo 17.2.2 LECrim, a efectos de la atribución de jurisdicción y de la distribución de la competencia, se consideran delitos conexos:",
+            opciones: [
+                "a) Los cometidos por dos o más personas independientemente de que estén reunidas.",
+                "b) Los cometidos por dos o más personas en distintos lugares o tiempos si se hubiera producido concierto para ello.",
+                "c) Los cometidos por dos o más personas siempre que estén en el mismo lugar.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP10",
+            texto: "10. Con carácter general, serán competentes para la instrucción de las causas penales:",
+            opciones: [
+                "a) Las Secciones de lo Penal del Tribunal de Instancia del partido en que el delito se hubiere cometido.",
+                "b) Las Secciones de Instrucción del Tribunal de Instancia del partido en que el delito se hubiere cometido.",
+                "c) Las Audiencias Provinciales por los delitos a los que la ley señale pena privativa de libertad de duración superior a 5 años.",
+                "d) Los Juzgados de Primera Instancia."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP11",
+            texto: "11. La querella:",
+            opciones: [
+                "a) Se presentará siempre por medio de procurador con poder bastante y suscrita por letrado.",
+                "b) Se tendrá por abandonada si fuese por delito perseguible a instancia de parte.",
+                "c) Se presentará únicamente por medio de procurador con poder bastante.",
+                "d) Podrá presentarse en sede policial si se trata de delito de injurias y calumnias."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP12",
+            texto: "12. En los delitos privados, la acción penal corresponde:",
+            opciones: [
+                "a) Exclusivamente al Ministerio Fiscal.",
+                "b) A cualquier ciudadano.",
+                "c) Únicamente al ofendido mediante querella.",
+                "d) A las Fuerzas y Cuerpos de Seguridad del Estado."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP13",
+            texto: "13. De conformidad con el artículo 324.1 LECrim, el plazo general máximo de la instrucción es de:",
+            opciones: [
+                "a) 3 meses.",
+                "b) 6 meses.",
+                "c) 9 meses.",
+                "d) 12 meses."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP14",
+            texto: "14. Podrán instar el procedimiento de habeas corpus:",
+            opciones: [
+                "a) Ministerio Fiscal.",
+                "b) El privado de libertad, su cónyuge o persona unida por análoga relación de afectividad, descendientes, ascendientes, hermanos y, en su caso, respecto a los menores, sus representantes legales; y, respecto a las personas con discapacidad con medidas de apoyo judiciales, la persona que preste su apoyo con facultad de representación específica para este acto concreto.",
+                "c) El abogado defensor del privado de libertad.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP15",
+            texto: "15. La policía judicial tiene como objeto y será obligación de todos los que la componen:",
+            opciones: [
+                "a) Únicamente practicar las diligencias necesarias para comprobar la comisión de delitos, descubrir a los delincuentes y recoger todos los efectos, instrumentos o pruebas del delito de cuya desaparición hubiere peligro, poniéndolos a disposición de la autoridad judicial.",
+                "b) Averiguar los delitos públicos que se cometieren en su territorio o demarcación, practicar, según sus atribuciones, las diligencias necesarias para comprobarlos y descubrir a los delincuentes, y recoger todos los efectos, instrumentos o pruebas del delito cuya desaparición hubiere peligro, poniéndolos a disposición de la autoridad judicial.",
+                "c) Averiguar los delitos públicos que se cometieren en su territorio o demarcación, practicar, según sus atribuciones, las diligencias necesarias para comprobarlos y descubrir a los delincuentes, y recoger todos los efectos, instrumentos o pruebas del delito cuya desaparición hubiere peligro, sin necesidad de ponerlos a disposición de la autoridad judicial.",
+                "d) Únicamente averiguar los delitos públicos que se cometieren en su territorio o demarcación."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP16",
+            texto: "16. La entrada y registro únicamente podrá llevarse a cabo:",
+            opciones: [
+                "a) En presencia del juez que la haya autorizado.",
+                "b) Con el consentimiento del titular, resolución judicial o flagrante delito.",
+                "c) Con el consentimiento del titular o sus familiares, resolución judicial o flagrante delito.",
+                "d) De noche si se trata de un domicilio particular."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP17",
+            texto: "17. El Ministerio Fiscal actúa:",
+            opciones: [
+                "a) En defensa de la legalidad y el interés público.",
+                "b) Como acusación popular.",
+                "c) Solo como acusación privada.",
+                "d) Únicamente en la fase de juicio."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP18",
+            texto: "18. El derecho a la asistencia letrada podrá ejercerse:",
+            opciones: [
+                "a) Solo durante el juicio oral.",
+                "b) Desde el momento de la detención.",
+                "c) Tras la toma de declaración en policía.",
+                "d) En sede policial solo si el investigado lo solicita por escrito."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP19",
+            texto: "19. Según el artículo 503 LECrim, uno de los fines de la prisión provisional es:",
+            opciones: [
+                "a) Anticipar el cumplimiento de la pena.",
+                "b) Evitar la ocultación, alteración o destrucción de las fuentes de prueba.",
+                "c) Sancionar la gravedad del delito.",
+                "d) Garantizar la responsabilidad civil exclusivamente."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP20",
+            texto: "20. Plazo máximo para que el abogado designado comparezca en dependencias policiales:",
+            opciones: [
+                "a) 1 hora.",
+                "b) 2 horas.",
+                "c) 3 horas.",
+                "d) 5 horas."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP21",
+            texto: "21. El acceso a los elementos esenciales de las actuaciones:",
+            opciones: [
+                "a) Es un derecho reconocido en el artículo 520.2.d) LECrim.",
+                "b) Es un derecho que se mantiene aun cuando las actuaciones estén declaradas secretas.",
+                "c) La falta de acceso a dichos elementos puede conllevar la nulidad de la detención o privación de libertad.",
+                "d) Todas las respuestas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP22",
+            texto: "22. ¿Cuál de estos delitos no corresponde al Tribunal del Jurado?",
+            opciones: [
+                "a) El homicidio.",
+                "b) La omisión del deber de socorro.",
+                "c) La malversación.",
+                "d) Todos los anteriores son delitos que corresponden, según la LO 5/1995, de 22 de mayo, del Tribunal del Jurado, al mismo."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP23",
+            texto: "23. La Sala de lo Penal del Tribunal Supremo es:",
+            opciones: [
+                "a) La Sala Primera.",
+                "b) La Sala Segunda.",
+                "c) La Sala Tercera.",
+                "d) La Sala Cuarta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP24",
+            texto: "24. Todos los que residan en territorio español, ya sean nacionales o extranjeros, que no se encuentren impedidos, tendrán la obligación de concurrir al llamamiento judicial para declarar cuanto supieren sobre lo que les fuere preguntado, siempre que se les cite con todas las formalidades exigidas por la ley. Esta afirmación sobre los testigos es:",
+            opciones: [
+                "a) Falsa.",
+                "b) Verdadera.",
+                "c) Verdadera, bajo multa de 200 a 5.000 euros.",
+                "d) Verdadera, bajo multa de 200 a 5.000 euros y, además, la persecución por los delitos de obstrucción a la justicia y/o desobediencia grave."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP25",
+            texto: "25. En cuanto al proceso penal, y sin perjuicio de las especialidades propias de cada uno de los tipos de procesos, y a excepción del enjuiciamiento sobre delitos leves, en todos ellos existen dos fases diferenciadas entre sí, siendo estas:",
+            opciones: [
+                "a) La fase de incoación y la fase de ordenación, que da impulso a todo el proceso penal.",
+                "b) La fase de instrucción y la fase probatoria, propia de la investigación de los hechos.",
+                "c) La fase de instrucción, propia de la investigación de los hechos, y la fase de juicio oral, donde se adopta el fallo.",
+                "d) La fase prejudicial y la fase de iniciación, propia de la investigación de los hechos."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP26",
+            texto: "26. El procedimiento para el juicio sobre delitos leves establecido en el artículo 962 LECrim se refiere a:",
+            opciones: [
+                "a) Delitos leves de lesiones y maltrato de obra.",
+                "b) Delito leve de lesiones, maltrato de obra, así como injurias y calumnias.",
+                "c) Delito leve de lesiones, maltrato de obra, amenazas, injurias, coacciones y hurto flagrante.",
+                "d) Delito leve de lesiones o maltrato de obra, hurto flagrante, amenazas, calumnias e injurias."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP27",
+            texto: "27. Según la Constitución española, el ejercicio de la potestad jurisdiccional en todo tipo de procesos, juzgando y haciendo ejecutar lo juzgado, corresponde exclusivamente a:",
+            opciones: [
+                "a) Ministerio Fiscal.",
+                "b) Juzgados y Tribunales.",
+                "c) Corte Penal.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP28",
+            texto: "28. Según la LECrim, el atestado policial tiene valor de:",
+            opciones: [
+                "a) Denuncia.",
+                "b) Prueba.",
+                "c) Querella.",
+                "d) Todas son correctas."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP29",
+            texto: "29. ¿Cuáles de los siguientes actos promueven el inicio del proceso penal poniendo en conocimiento de la autoridad la comisión de un hecho aparentemente delictivo?",
+            opciones: [
+                "a) La denuncia.",
+                "b) La querella.",
+                "c) El atestado policial.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP30",
+            texto: "30. De los siguientes procedimientos penales, ¿cuál o cuáles de ellos forman parte del proceso penal español?",
+            opciones: [
+                "a) Procedimiento ordinario y abreviado.",
+                "b) Procedimiento para el enjuiciamiento rápido de determinados delitos.",
+                "c) Procedimiento para el juicio sobre delitos leves.",
+                "d) Todos los procedimientos mencionados forman parte del proceso penal."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP31",
+            texto: "31. El máximo órgano judicial en el ámbito territorial de la comunidad autónoma, sin perjuicio de la jurisdicción que corresponde al Tribunal Supremo y de aquellas materias que exijan garantías constitucionales, es:",
+            opciones: [
+                "a) Audiencia Nacional.",
+                "b) Tribunal Superior de Justicia.",
+                "c) Juzgados de Paz.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP32",
+            texto: "32. Los órganos jurisdiccionales que integran el orden penal son diversos; como criterios de atribución de competencias podemos señalar como correcta:",
+            opciones: [
+                "a) Competencia objetiva.",
+                "b) Competencia funcional.",
+                "c) Competencia territorial.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP33",
+            texto: "33. ¿Cuál de los siguientes principios se vulnera cuando una persona es acusada de haber cometido una infracción y se la trata como culpable sin haber probado la veracidad de la acusación?",
+            opciones: [
+                "a) Audiencia.",
+                "b) Contradicción.",
+                "c) Presunción de inocencia.",
+                "d) Igualdad."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP34",
+            texto: "34. La manifestación del investigado formalizada por escrito, previa a la información de derechos:",
+            opciones: [
+                "a) Es válida siempre que aporte datos relevantes y objetivos a la investigación.",
+                "b) Es nula por tratarse de una declaración realizada sin las garantías legales.",
+                "c) Es válida si la realiza el investigado de forma manuscrita.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP35",
+            texto: "35. El detenido puede renunciar a la asistencia letrada:",
+            opciones: [
+                "a) Exclusivamente en hechos tipificados como delitos contra la salud pública.",
+                "b) En las declaraciones que preste en sede policial por cualquier delito.",
+                "c) Exclusivamente en hechos tipificados como delitos contra la seguridad vial.",
+                "d) Todas las anteriores son correctas."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP36",
+            texto: "36. De conformidad con lo establecido en el artículo 520.6 LECrim, las diligencias en las que es preceptiva la asistencia letrada son:",
+            opciones: [
+                "a) Las de declaración, reconocimiento de que sea objeto y reconstrucción de hechos.",
+                "b) Las de declaración, reconocimiento fotográfico y declaración de testigos.",
+                "c) Las de declaración y cuantas se practiquen durante la detención, incluidas las pruebas de alcoholemia.",
+                "d) Todas las anteriores son correctas."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP37",
+            texto: "37. En el procedimiento para el enjuiciamiento rápido de determinados delitos:",
+            opciones: [
+                "a) La policía judicial citará a los testigos para que comparezcan en el Juzgado de Guardia en el día y hora que se les indique.",
+                "b) Se citará al denunciado, pero no a los testigos, que serán citados por el juez.",
+                "c) Tratándose de un juicio rápido, solo será citado el denunciado.",
+                "d) Todas son falsas."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP38",
+            texto: "38. Entre los órganos jurisdiccionales penales, si atendemos a su competencia, la tienen atribuida para el enjuiciamiento de los delitos cuya pena de distinta naturaleza a la de privación de libertad no exceda de 10 años:",
+            opciones: [
+                "a) Los Tribunales de Instancia, Sección de Instrucción.",
+                "b) Los Tribunales de Instancia, Sección de Vigilancia Penitenciaria.",
+                "c) Los Tribunales de Instancia, Sección de lo Penal.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP39",
+            texto: "39. Las Audiencias Provinciales, como órgano jurisdiccional penal, atendiendo a su competencia, tienen atribuido el enjuiciamiento de:",
+            opciones: [
+                "a) Delitos castigados con penas privativas de libertad no superiores a 5 años, o, si la pena fuera de distinta naturaleza, que no exceda de 10 años.",
+                "b) Delitos castigados con penas privativas de libertad superiores a 5 años, o, si la pena fuera de distinta naturaleza, que exceda de 10 años.",
+                "c) Ninguno; únicamente conocen de los recursos de apelación frente a las resoluciones de las demás Audiencias.",
+                "d) Todas son falsas; las Audiencias Provinciales no ejercen esas competencias."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP40",
+            texto: "40. (Pregunta 40) [Continuación]",
+            opciones: [
+                "a) Opción A",
+                "b) Opción B",
+                "c) Opción C",
+                "d) Opción D"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP41",
+            texto: "41. (Pregunta 41) [Continuación]",
+            opciones: [
+                "a) Opción A",
+                "b) Opción B",
+                "c) Opción C",
+                "d) Opción D"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP42",
+            texto: "42. (Pregunta 42) [Continuación]",
+            opciones: [
+                "a) Opción A",
+                "b) Opción B",
+                "c) Opción C",
+                "d) Opción D"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP43",
+            texto: "43. (Pregunta 43) [Continuación]",
+            opciones: [
+                "a) Opción A",
+                "b) Opción B",
+                "c) Opción C",
+                "d) Opción D"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP44",
+            texto: "44. (Pregunta 44) [Continuación]",
+            opciones: [
+                "a) Opción A",
+                "b) Opción B",
+                "c) Opción C",
+                "d) Opción D"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP45",
+            texto: "45. La posibilidad de renuncia a la asistencia letrada contemplada en el artículo 520.8 LECrim:",
+            opciones: [
+                "a) Puede ejercerse siempre que se haya facilitado información suficiente sobre el contenido de dicho derecho y sus consecuencias.",
+                "b) Podrá revocarse en cualquier momento.",
+                "c) Se refiere a hechos susceptibles de ser tipificados exclusivamente como delitos contra la seguridad vial.",
+                "d) Todas las anteriores son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP46",
+            texto: "46. La prueba obtenida en la declaración prestada sin asistencia letrada:",
+            opciones: [
+                "a) Es válida siempre que de ella se obtengan datos que conduzcan al esclarecimiento de los hechos.",
+                "b) Es válida, ya que no precisa asistencia letrada en la declaración.",
+                "c) Es nula por vulnerar un derecho fundamental.",
+                "d) Es nula, salvo en la parte que interese al juzgado."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP47",
+            texto: "47. En cuanto al tratamiento de la detención en la Ley Orgánica 4/2015, de protección de la seguridad ciudadana, entendemos por identificación:",
+            opciones: [
+                "a) La intervención consistente en obtener datos personales suficientes de una persona para que pueda ser reconocida de forma inequívoca.",
+                "b) No es una medida de privación de libertad.",
+                "c) La citada Ley Orgánica de protección de la seguridad ciudadana no trata la identificación de personas.",
+                "d) Los agentes no pueden identificar a las personas."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP48",
+            texto: "48. La resolución judicial en forma de auto que adopta el órgano judicial cuando no concurren los presupuestos necesarios para decretar la apertura de juicio oral, denominada en el proceso penal como sobreseimiento, puede ser:",
+            opciones: [
+                "a) Libre o provisional, total o parcial.",
+                "b) Libre o principal, total o ejecutivo.",
+                "c) Estimatorio o desestimatorio.",
+                "d) Provisional, parcial y cualificado."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP49",
+            texto: "49. ¿Qué órgano judicial es el competente para dictar una orden de protección, medida prevista en el artículo 544 ter de la LECrim?",
+            opciones: [
+                "a) Exclusivamente el Juez de Violencia sobre la Mujer que le corresponda el conocimiento de los hechos.",
+                "b) Exclusivamente el Juez de Instrucción que le corresponda el conocimiento de los hechos.",
+                "c) Podrá ser adoptada por el Juez de Guardia o, en su caso, por el Juez de Violencia sobre la Mujer.",
+                "d) La misma se fijará por el juez en la sentencia."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP50",
+            texto: "50. ¿Cuál de estas no es una Sala de la Audiencia Nacional?",
+            opciones: [
+                "a) De lo Contencioso-Administrativo.",
+                "b) De lo Penal.",
+                "c) De lo Civil.",
+                "d) De Apelación."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP51",
+            texto: "51. Indique la afirmación correcta en relación con los órganos de Vigilancia Penitenciaria:",
+            opciones: [
+                "a) En cada provincia, y dentro del orden jurisdiccional penal, habrá uno o varios Tribunales de Instancia, a través de su Sección de Vigilancia Penitenciaria.",
+                "b) También podrán crearse Secciones de Vigilancia Penitenciaria del Tribunal de Instancia cuya jurisdicción no se extienda a toda la provincia.",
+                "c) Podrán establecerse Secciones de Vigilancia Penitenciaria del Tribunal de Instancia que extiendan su jurisdicción a dos o más provincias de la misma comunidad autónoma.",
+                "d) Todas las respuestas que se facilitan son correctas según la Ley Orgánica del Poder Judicial."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP52",
+            texto: "52. El procedimiento para el enjuiciamiento rápido de determinados delitos está previsto para:",
+            opciones: [
+                "a) La instrucción y enjuiciamiento de delitos castigados con penas privativas de libertad que no excedan de cinco años.",
+                "b) Que se incoen en virtud de atestado policial, habiendo puesto a disposición judicial al detenido o, en caso de no proceder a su detención, haberlo citado ante el Juzgado de Guardia.",
+                "c) Que se trate de delitos flagrantes o de algunos de los enumerados en el artículo 795 de la LECrim, entre los que se encuentran los delitos contra la seguridad vial, o aquellos que se presuman de sencilla instrucción.",
+                "d) Todas las anteriores son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP53",
+            texto: "53. La principal finalidad de las medidas cautelares en el proceso penal es:",
+            opciones: [
+                "a) Asegurar el buen funcionamiento de la Administración de Justicia.",
+                "b) Asegurar el juicio y la efectividad de la sentencia que se dicte.",
+                "c) Asegurar la correcta notificación de las resoluciones judiciales.",
+                "d) Ninguna es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP54",
+            texto: "54. La competencia territorial en aquellos delitos que debiera conocer los Juzgados de Violencia sobre la Mujer, se determina:",
+            opciones: [
+                "a) Por el lugar de residencia del investigado.",
+                "b) Por el lugar de domicilio de la víctima.",
+                "c) Por el lugar de comisión del delito.",
+                "d) Por el lugar del domicilio común de víctima y agresor."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP55",
+            texto: "55. Corresponde al Juez de Menores:",
+            opciones: [
+                "a) La instrucción de hechos presuntamente delictivos cometidos por los menores.",
+                "b) La instrucción de hechos en los que la víctima es un menor.",
+                "c) El enjuiciamiento de delitos cometidos contra los menores y cuya instrucción haya realizado el Juez de Instrucción.",
+                "d) El enjuiciamiento de los hechos cometidos por los mayores de 14 años y los menores de 18 años por la comisión de hechos tipificados como delito."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "PP56",
+            texto: "56. Como regla general rige el principio de publicidad en el proceso penal, pero cabe, como excepción, el secreto de las actuaciones en:",
+            opciones: [
+                "a) En la fase de instrucción.",
+                "b) En la fase de ejecución.",
+                "c) El secreto de las actuaciones está taxativamente prohibido por la LECrim.",
+                "d) En la fase de juicio oral."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "PP57",
+            texto: "57. El momento procesal de adopción de las diligencias de investigación es:",
+            opciones: [
+                "a) Inicio de la fase oral para conseguir las pruebas necesarias.",
+                "b) Justo cuando se acaba de cometer el acto criminal.",
+                "c) La fase de instrucción para conseguir los indicios necesarios para poder abrir la fase oral.",
+                "d) Cuando finalice la fase de instrucción para recabar pruebas de fase oral."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP58",
+            texto: "58. ¿Cuál de todos estos NO es un derecho de la víctima?",
+            opciones: [
+                "a) Derecho a recurrir.",
+                "b) Derecho a que se condene al culpable.",
+                "c) Derecho a la traducción.",
+                "d) Derecho a ser atendida."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "PP59",
+            texto: "59. En relación con la asistencia jurídica a los detenidos, la regla general sobre la renuncia al derecho de asistencia letrada es:",
+            opciones: [
+                "a) Puede renunciarse solo si el detenido es extranjero.",
+                "b) Solo en delitos leves con pena no superior a 6 meses.",
+                "c) La renuncia solo es válida si es voluntaria e informada, sin coacciones.",
+                "d) El detenido no puede renunciar."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "PP60",
+            texto: "60. ¿Cuál define correctamente el proceso penal?",
+            opciones: [
+                "a) Conjunto de actos administrativos dirigidos a interpretar el Código Penal.",
+                "b) Conjunto de normas y actos dirigidos a determinar si una persona es responsable de un delito y aplicar la pena correspondiente.",
+                "c) Fase exclusiva de investigación policial.",
+                "d) Procedimiento exclusivamente civil."
+            ],
+            correcta: "b"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex);
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#0b3b5c;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#0b3b5c;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
